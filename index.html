@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مَحمَل | Mahmal - أداة تحميل المحتوى</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --accent-color: #3b82f6;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px 0;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .logo span.en { font-family: Arial, sans-serif; margin-left: 10px; }
+
+        .container {
+            max-width: 600px;
+            width: 90%;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        h1 { font-size: 1.5rem; margin-bottom: 20px; }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus { border-color: var(--primary-color); }
+
+        button {
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover { background-color: var(--accent-color); }
+
+        .footer {
+            margin-top: auto;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="ar">مَحمَل</span>
+            <span class="en">Mahmal</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>تحميل المحتوى من منصات التواصل الاجتماعي</h1>
+        <p>الصق الرابط أدناه للبدء في "مَحمَل" المحتوى الخاص بك</p>
+        
+        <div class="input-group">
+            <input type="text" id="urlInput" placeholder="ضع رابط الفيديو هنا...">
+            <button onclick="startDownload()">تحميل</button>
+        </div>
+
+        <div id="status"></div>
+    </div>
+
+    <footer class="footer">
+        &copy; 2026 جميع الحقوق محفوظة لموقع مَحمَل - Mahmal
+    </footer>
+
+    <script>
+        function startDownload() {
+            const url = document.getElementById('urlInput').value;
+            const status = document.getElementById('status');
+            
+            if(url) {
+                status.innerHTML = "<p style='color: green;'>جاري معالجة الرابط في مَحمَل... يرجى الانتظار</p>";
+                // هنا يتم ربط الـ API الخاص بالتحميل لاحقاً
+            } else {
+                status.innerHTML = "<p style='color: red;'>يرجى إدخال رابط صحيح</p>";
+            }
+        }
+    </script>
+</body>
+</html>
